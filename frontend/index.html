@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7faf7" />
+  <title>KisanSeva — Crop disease detection for every farmer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="KisanSeva home">
+      <span class="brand-mark">♧</span>
+      <span><strong>KisanSeva</strong><small data-i18n="tagline">Crop disease detection for every farmer</small></span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="#diseases" data-i18n="navDiseases">Diseases</a><a href="#how-it-works" data-i18n="navHow">How it works</a><a href="#features" data-i18n="navFeatures">Features</a><a href="#" class="nav-auth" id="navAuth">Sign in / Register</a>
+    </nav>
+    <div class="header-actions">
+      <div class="notif-wrap"><button class="icon-button notification" id="notifBtn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">♧<i id="notifBadge" hidden>0</i></button><div class="notif-panel" id="notifPanel" hidden></div></div>
+      <label class="language-select"><span>◎</span>
+        <select id="language" aria-label="Select language">
+          <option value="en">English</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option><option value="bn">বাংলা</option><option value="mr">मराठी</option><option value="ta">தமிழ்</option>
+        </select>
+      </label>
+      <button class="text-button" id="signInBtn" data-i18n="signIn">Sign in</button>
+      <button class="button button-small" id="registerBtn" data-i18n="register">Register</button>
+      <span class="user-chip" id="userChip" hidden></span><button class="text-button" id="signOutBtn" hidden data-i18n="signOut">Sign out</button>
+      <button class="menu-button" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse"></span> <span data-i18n="heroEyebrow">AI-powered disease detection</span></span>
+        <h1 data-i18n-html="heroH1">Protect your crop,<br><em>harvest with confidence</em></h1>
+        <p data-i18n="heroP">Upload a photo of a diseased leaf and get an instant diagnosis — symptoms, causes, treatment and prevention — in the language you speak.</p>
+        <div class="hero-actions">
+          <a class="button" href="#scan"><span data-i18n="heroCta">Scan a leaf now</span> <span>↗</span></a>
+          <a class="button button-outline" href="#features" data-i18n="heroCta2">Farmer assistance</a>
+        </div>
+        <div class="trust-note"><span class="avatars">● ● ●</span> <span data-i18n="trust">Built to support India's farming community</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="image-frame">
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85" alt="Green agricultural field" />
+          <div class="floating-card scan-card"><span class="scan-icon">⌁</span><div><strong data-i18n="cardScanT">Quick leaf scan</strong><small data-i18n="cardScanS">Know what your crop needs</small></div><span class="green-dot"></span></div>
+          <div class="floating-card season-card"><strong data-i18n="cardGrowT">Grow healthier</strong><small data-i18n="cardGrowS">One scan at a time</small></div>
+        </div>
+        <div class="decor decor-one"></div><div class="decor decor-two"></div>
+      </div>
+    </section>
+
+    <section class="stats section-wrap" aria-label="KisanSeva statistics">
+      <div><span data-i18n="stat1">Crops supported</span><strong>14</strong></div>
+      <div><span data-i18n="stat2">Diseases recognised</span><strong>26</strong></div>
+      <div><span data-i18n="stat3">Advice languages</span><strong>2</strong></div>
+      <div><span data-i18n="stat4">PlantVillage accuracy</span><strong>99%</strong></div>
+    </section>
+
+    <section class="section-wrap scan-section" id="scan">
+      <div class="section-heading">
+        <span class="eyebrow" data-i18n="scanEyebrow">Get started</span>
+        <h2 data-i18n-html="scanH2">Give your crop a <em>health check</em></h2>
+        <p data-i18n="scanP">Three simple steps to understand what's happening with your plant.</p>
+      </div>
+      <div class="scan-panel">
+        <div class="scan-intro">
+          <span class="round-icon">✿</span><h3 data-i18n="introH3">Scan your leaf</h3>
+          <p data-i18n="introP">Choose your crop and upload a clear photo of the affected leaf.</p>
+          <div class="scan-benefits"><span data-i18n="ben1">✓ Free to use</span><span data-i18n="ben2">✓ Simple guidance</span><span data-i18n="ben3">✓ Farmer friendly</span></div>
+        </div>
+        <form id="scanForm" class="scan-form">
+          <label for="cropSelect" data-i18n="lbl1">1. Select your crop</label>
+          <select id="cropSelect" required>
+            <option value="" data-i18n="chooseCrop">Choose a crop</option><option value="apple" data-i18n="crop_apple">Apple</option><option value="blueberry" data-i18n="crop_blueberry">Blueberry</option><option value="cherry" data-i18n="crop_cherry">Cherry</option><option value="corn" data-i18n="crop_corn">Corn (maize)</option><option value="grape" data-i18n="crop_grape">Grape</option><option value="orange" data-i18n="crop_orange">Orange</option><option value="peach" data-i18n="crop_peach">Peach</option><option value="pepper" data-i18n="crop_pepper">Pepper (bell)</option><option value="potato" data-i18n="crop_potato">Potato</option><option value="raspberry" data-i18n="crop_raspberry">Raspberry</option><option value="soybean" data-i18n="crop_soybean">Soybean</option><option value="squash" data-i18n="crop_squash">Squash</option><option value="strawberry" data-i18n="crop_strawberry">Strawberry</option><option value="tomato" data-i18n="crop_tomato">Tomato</option>
+          </select>
+          <label for="leafImage" data-i18n="lbl2">2. Upload a leaf photo</label>
+          <label class="upload-box" for="leafImage" id="uploadBox">
+            <span class="upload-symbol">↑</span><strong data-i18n="upTitle">Choose a photo or drag it here</strong><small data-i18n="upSub">JPG or PNG · A clear leaf image works best</small>
+            <img id="imagePreview" alt="Selected leaf preview" />
+          </label>
+          <input type="file" id="leafImage" accept="image/png,image/jpeg,image/webp" hidden />
+          <button class="button full-button" type="submit"><span data-i18n="analyse">Analyse leaf</span> <span>→</span></button>
+          <p class="form-note" data-i18n="formNote">For guidance only. Confirm treatment with a local agricultural expert.</p>
+          <div class="result-box" id="resultBox" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="disease-section" id="diseases">
+      <div class="section-wrap">
+        <div class="section-heading align-left">
+          <span class="eyebrow" data-i18n="disEyebrow">Know your enemy</span><h2 data-i18n-html="disH2">Common crop <em>diseases</em></h2>
+          <p data-i18n="disP">Common diseases our scanner recognises on sight.</p>
+        </div>
+        <div class="disease-grid">
+          <article class="disease-card"><img src="https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=700&q=80" alt="Tomato plant leaves" /><div><span class="disease-tag" data-i18n="crop_tomato">Tomato</span><h3 data-i18n="d1">Early Blight</h3><p data-i18n="d1p">Dark spots and yellowing on older leaves.</p></div></article>
+          <article class="disease-card"><img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=700&q=80" alt="Potato crop" /><div><span class="disease-tag" data-i18n="crop_potato">Potato</span><h3 data-i18n="d2">Late Blight</h3><p data-i18n="d2p">Water-soaked patches that turn brown quickly.</p></div></article>
+          <article class="disease-card"><img src="https://images.unsplash.com/photo-1501436513145-30f24e19fcc4?auto=format&fit=crop&w=700&q=80" alt="Crop leaves" /><div><span class="disease-tag" data-i18n="crop_corn_tag">Corn</span><h3 data-i18n="d3">Common Rust</h3><p data-i18n="d3p">Small rust-coloured pustules on leaf surfaces.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap how-section" id="how-it-works">
+      <div class="section-heading"><span class="eyebrow" data-i18n="howEyebrow">Simple by design</span><h2 data-i18n-html="howH2">How it <em>works</em></h2><p data-i18n="howP">Three steps from a sick leaf to a treatment plan.</p></div>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-number">01</span><span class="step-icon">♧</span><h3 data-i18n="s1">Select your crop</h3><p data-i18n="s1p">Pick from 14 supported crops, such as tomato, potato, corn or grape.</p></article>
+        <article class="step-card"><span class="step-number">02</span><span class="step-icon">↑</span><h3 data-i18n="s2">Upload a leaf photo</h3><p data-i18n="s2p">Use your phone camera or gallery. One clear leaf is enough.</p></article>
+        <article class="step-card"><span class="step-number">03</span><span class="step-icon">◇</span><h3 data-i18n="s3">Get an instant diagnosis</h3><p data-i18n="s3p">Disease, severity and the full treatment plan — in your language.</p></article>
+      </div>
+    </section>
+
+    <section class="features-section" id="features">
+      <div class="section-wrap">
+        <div class="section-heading align-left"><span class="eyebrow" data-i18n="featEyebrow">Made for the field</span><h2 data-i18n-html="featH2">Built for <em>Indian farms</em></h2><p data-i18n="featP">Practical tools that work on any phone, even on slow networks.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><span>文</span><h3 data-i18n="f1t">Speaks your language</h3><p data-i18n="f1p">The whole page in 6 languages. Treatment advice in English and Hindi for now.</p></article>
+          <article class="feature-card"><span>♢</span><h3 data-i18n="f2t">Treatment you can trust</h3><p data-i18n="f2p">Recommendations follow agricultural extension guidance, with doses and scientific names preserved.</p></article>
+          <article class="feature-card"><span>◷</span><h3 data-i18n="f3t">Scan history</h3><p data-i18n="f3p">Every scan is saved with date, crop and severity so you can track recovery.</p></article>
+          <article class="feature-card"><span>☏</span><h3 data-i18n="heroCta2">Farmer assistance</h3><p data-i18n="f4p">Helplines, government schemes and organic recipes — one tap away.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap final-cta">
+      <div><span class="eyebrow light-eyebrow" data-i18n="ctaEyebrow">Your farm, your future</span><h2 data-i18n="ctaH2">Ready to protect this season's harvest?</h2><p data-i18n="ctaP">Free for farmers. Works on any phone with a camera.</p></div>
+      <a class="button button-yellow" href="#scan"><span data-i18n="ctaBtn">Start a free scan</span> <span>→</span></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="section-wrap footer-inner">
+      <div class="footer-brand"><a class="brand brand-light" href="#home"><span class="brand-mark">♧</span><span><strong>KisanSeva</strong><small data-i18n="tagline">Crop disease detection for every farmer</small></span></a><p data-i18n="footP">Instant crop disease guidance for every farmer.</p></div>
+      <div><strong data-i18n="footExplore">Explore</strong><a href="#diseases" data-i18n="footDis">Crop diseases</a><a href="#how-it-works" data-i18n="navHow">How it works</a><a href="#features" data-i18n="footFeat">Our features</a></div>
+      <div><strong data-i18n="footSupport">Farmer support</strong><a href="#scan" data-i18n="footScan">Scan a leaf</a><a href="#features" data-i18n="heroCta2">Farmer assistance</a><a href="tel:18001801551">1800-180-1551</a></div>
+    </div>
+    <div class="copyright" data-i18n="copyright">© 2026 KisanSeva. Made with care for India's farmers.</div>
+  </footer>
+  <dialog id="authDialog" class="auth-dialog" aria-labelledby="authTitle">
+    <form id="authForm" novalidate>
+      <button type="button" class="auth-close" id="authClose" aria-label="Close">×</button>
+      <h2 id="authTitle">Sign in</h2>
+      <p class="auth-sub" id="authSub">Welcome back to KisanSeva.</p>
+      <label id="nameRow" hidden><span data-i18n="lblName">Your name</span><input id="authName" autocomplete="name" maxlength="60"></label>
+      <label><span data-i18n="lblEmail">Email</span><input id="authEmail" type="email" autocomplete="email"></label>
+      <label><span data-i18n="lblPass">Password</span><input id="authPassword" type="password" autocomplete="current-password" minlength="8"></label>
+      <p class="auth-error" id="authError" role="alert"></p>
+      <button class="button full-button" type="submit" id="authSubmit">Sign in</button>
+      <p class="auth-switch"><span id="authSwitchText">New to KisanSeva?</span> <button type="button" class="link-button" id="authSwitch">Register</button></p>
+    </form>
+  </dialog>
+  <script src="i18n.js?v=4"></script>
+  <script src="script.js?v=4"></script>
+</body>
+</html>
